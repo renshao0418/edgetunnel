@@ -1,9 +1,9 @@
-name: Daily Auto Deploy
+name: Weekly Auto Deploy
 
 on:
   schedule:
-    # 北京时间每天 00:00 触发 (= UTC 前一天 16:00)
-    - cron: '0 16 * * *'
+    # 北京时间每周一 00:00 触发 (= UTC 周日 16:00)
+    - cron: '0 16 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -20,5 +20,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --allow-empty -m "chore: daily auto deploy trigger"
+          git commit --allow-empty -m "chore: weekly auto deploy trigger"
           git push
